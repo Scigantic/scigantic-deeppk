@@ -28,7 +28,7 @@ classifiers = [
 dependencies = [
   "requests>=2.28,<3",
   "pandas>=1.5,<3",
-  "pyarrow>=14,<20",
+  "pyarrow>=14",
 ]
 
 [project.optional-dependencies]
@@ -51,6 +51,7 @@ scigantic_deeppk = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["live: hits the live Deep-PK API or the S3 mirror (skipped by default; run with -m live)"]
 
 [tool.coverage.run]
 source = ["scigantic_deeppk"]
