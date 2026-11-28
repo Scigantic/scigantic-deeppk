@@ -3,6 +3,7 @@ import pytest
 from scigantic_deeppk.cli import main
 
 
+@pytest.mark.live
 def test_cyp_reference_command_prints_tsv(capsys):
     rc = main(["cyp-reference", "--isoform", "cyp3a4", "--kind", "substrate"])
     assert rc == 0

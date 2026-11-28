@@ -19,6 +19,7 @@ _EXPECTED_COUNTS = {
 }
 
 
+@pytest.mark.live
 def test_full_mirror_shape_and_columns():
     df = deeppk.cyp_reference()
     assert len(df) == sum(_EXPECTED_COUNTS.values())
@@ -26,6 +27,7 @@ def test_full_mirror_shape_and_columns():
     assert set(df["label"].unique()) <= {0, 1}
 
 
+@pytest.mark.live
 def test_filter_by_isoform_and_kind_matches_site_totals():
     for (isoform, kind), expected in _EXPECTED_COUNTS.items():
         df = deeppk.cyp_reference(isoform=isoform, kind=kind)
@@ -34,6 +36,7 @@ def test_filter_by_isoform_and_kind_matches_site_totals():
         assert (df["kind"] == kind).all()
 
 
+@pytest.mark.live
 def test_split_column_uses_deeppks_own_split():
     df = deeppk.cyp_reference("cyp3a4", "inhibitor")
     assert set(df["split"]) == {"training", "val", "test"}
