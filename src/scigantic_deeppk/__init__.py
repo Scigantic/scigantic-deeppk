@@ -21,7 +21,7 @@ from typing import Optional, Sequence, Union
 import pandas as pd
 import requests
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 API_URL = "https://biosig.lab.uq.edu.au/deeppk/api/predict"
 MIRROR_URL = "https://groq-seq-align.s3.amazonaws.com/deeppk/cyp_reference.parquet"
